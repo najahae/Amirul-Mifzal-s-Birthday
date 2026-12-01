@@ -113,6 +113,32 @@
   .hunger input { width: 100%; accent-color: #e0507a; margin: 10px 0; }
   #hungerText { font-size: 15px; font-weight: 600; color: #e0507a; min-height: 22px; }
 
+    /* ---------- Outfit colors ---------- */
+  .outfit { background: #fff4f7; border-radius: 16px; padding: 16px; margin-bottom: 22px; }
+  .outfit-grid { display: flex; gap: 12px; margin-top: 12px; }
+  .outfit-person {
+    flex: 1; background: #fff; border-radius: 14px; padding: 12px 8px;
+    box-shadow: 0 2px 10px rgba(180, 90, 120, .12);
+  }
+  .outfit-person h3 { font-size: 14px; margin-bottom: 10px; color: #4a3b47; }
+  .swatches { display: flex; justify-content: center; gap: 10px; }
+  .swatch { text-align: center; }
+  .swatch .dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+    margin: 0 auto 4px;
+  }
+  .swatch span { display: block; font-size: 11px; color: #7a5f6e; }
+  .swatch small { font-size: 10px; color: #b9a5b0; }
+  .outfit-note { font-size: 13px; color: #7a5f6e; margin-top: 12px; font-style: italic; }
+
+    #musicBtn {
+    position: fixed; top: 14px; right: 14px; z-index: 30;
+    width: 44px; height: 44px; padding: 0; font-size: 20px;
+    background: #fff; box-shadow: 0 2px 10px rgba(180, 90, 120, .3);
+    display: none;
+  }
+
   /* Buttons */
   button {
     background: #e0507a; color: #fff; border: none;
@@ -145,6 +171,9 @@
 </head>
 <body>
 
+<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+<button id="musicBtn" aria-label="Toggle music">🔇</button>
+
 <div id="cover">
   <div class="envelope">💌</div>
   <p>Tap to open, I made something for you</p>
@@ -168,8 +197,10 @@
   <p class="hint">(psst... tap the photo 👀)</p>
 
   <p class="wish">
-    Semoga Allah berikan rezeki yang melimpah ruah untuk bbyy sebab bbyy selaaaluu happykan saya, manjakan saya. Semoga bbyy dipanjangkan umur, dikurniakan masa depan yang cerah, dapat happykan mama bbyy, papa bbyy, dengan Hafiy. Saya selalu doakan bbyy tauu. Untuk harini, saya harap saya pulak dapat happykan dan manjakan bbyy. Saya harap dengan hadiah yang saya bagi harini dapat beri keselesaan dan semangat untuk bbyy hadapi perjuangan bbyy untuk siapkan thesis.
+    Selamat Hari Lahir yang ke-23 babyku sayangg ❤️
     <br><br>
+    Semoga Allah kurniakan rezeki yang melimpah ruah untuk bbyy sebab bbyy selaaaluu happykan saya, manjakan saya, selalu ada susah senang saya. Thankyou tauu bbyy 🥺❤️ Semoga bbyy dipanjangkan umur, dikurniakan masa depan yang cerah, dapat happykan mama bbyy, papa bbyy, dan Hafiy. Saya selalu doakan bbyy tauu. Untuk harini, saya harap saya pulak dapat happykan dan manjakan bbyy. Saya harap dengan hadiah yang saya bagi harini dapat bagi keselesaan dan semangat untuk bbyy hadapi perjuangan bbyy untuk siapkan thesis.
+    <br>
     Saya sentiasa ada dengan bbyy dan sentiasa support bbyy. I love you so much, my love of my life ❤️
   </p>
 
@@ -236,15 +267,54 @@
 
   </div>
 
-  <div class="hunger">
-    <h2 style="font-size:17px">🍲 How hungry are you for steamboat?</h2>
-    <input type="range" id="hungerSlider" min="0" max="4" value="2">
-    <div id="hungerText">Normal hungry 😌</div>
+    <div class="outfit">
+    <h2 style="font-size:18px">👗 Outfit Color Code</h2>
+    <p class="section-sub" style="margin-bottom:0">Let's match for our date!</p>
+
+    <div class="outfit-grid">
+      <div class="outfit-person">
+        <h3>👔 Bbyy</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="dot" style="background:#d6c286;"></div>
+            <span>Beige, chocolate, Khaki, Mocha, etc.</span><small>#1f3a5f</small>
+          </div>
+          <div class="swatch">
+            <div class="dot" style="background:#ffffff;"></div>
+            <span>White</span><small>#ffffff</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="outfit-person">
+        <h3>🎀 Sayang</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="dot" style="background: #bd9461;"></div>
+            <span>Warm Beige</span><small>#f4b6c2</small>
+          </div>
+          <div class="swatch">
+            <div class="dot" style="background:#ffffff;"></div>
+            <span>White</span><small>#ffffff</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="outfit-note">Kalau tak sama tanak kawan 😾</p>
+  </div>
+
+    <div class="hunger">
+        <h2 style="font-size:17px">🎁 Birthday Coupon Spinner</h2>
+        <p class="section-sub" style="margin-bottom:12px">Tap to win a free coupon from me!</p>
+        <div id="couponBox" style="font-size:40px; margin:8px 0;">🎰</div>
+        <div id="couponText" style="font-size:15px; font-weight:600; color:#e0507a; min-height:44px;">Ready to spin?</div>
+        <button id="spinBtn" style="margin-top:8px;">Spin! 🎡</button>
   </div>
 
   <h2>So... are you coming? 👀</h2>
   <div class="rsvp" id="rsvp">
-    <button id="yesBtn">Yes, I'll be there! 💕</button>
+    <button id="yesBtn">Yes, of course Sayanggggg 💕</button>
     <button id="noBtn">No 🙄</button>
     <p id="reply"></p>
   </div>
@@ -256,10 +326,30 @@
   const cover = document.getElementById("cover");
   const card = document.getElementById("card");
 
+    const bgm = document.getElementById("bgm");
+  const musicBtn = document.getElementById("musicBtn");
+
   cover.addEventListener("click", () => {
     cover.classList.add("hide");
     card.classList.add("show");
     confetti();
+    bgm.volume = 0.6;
+    bgm.play().then(() => {
+      musicBtn.textContent = "🔊";
+    }).catch(() => {
+      musicBtn.textContent = "🔇";
+    });
+    musicBtn.style.display = "block";
+  });
+
+  musicBtn.addEventListener("click", () => {
+    if (bgm.paused) {
+      bgm.play();
+      musicBtn.textContent = "🔊";
+    } else {
+      bgm.pause();
+      musicBtn.textContent = "🔇";
+    }
   });
 
   /* ---------- Confetti & hearts ---------- */
@@ -342,17 +432,48 @@
   }, { threshold: 0.2 });
   stops.forEach(s => observer.observe(s));
 
-  /* ---------- Hunger slider ---------- */
-  const hungerMsgs = [
-    "Not hungry 😐 (liar)",
-    "A little peckish 🙂",
-    "Normal hungry 😌",
-    "Very hungry 😋",
-    "I WILL EAT THE WHOLE POT 🐷🔥"
+    /* ---------- Coupon spinner ---------- */
+  const coupons = [
+    { icon: "🤗", text: "1 free hug (no expiry date)" },
+    { icon: "💆", text: "1 free shoulder massage" },
+    { icon: "📸", text: "1 photoshoot with me as your photographer" },
+    { icon: "🍫", text: "1 free snack of your choice" },
+    { icon: "😘", text: "1 free kiss on the cheek" },
   ];
-  document.getElementById("hungerSlider").addEventListener("input", (e) => {
-    document.getElementById("hungerText").textContent = hungerMsgs[e.target.value];
+  const spinBtn = document.getElementById("spinBtn");
+  const couponBox = document.getElementById("couponBox");
+  const couponText = document.getElementById("couponText");
+
+    spinBtn.addEventListener("click", () => {
+    if (localStorage.getItem("couponWon")) return;   // already spun
+    spinBtn.disabled = true;
+    let count = 0;
+    const timer = setInterval(() => {
+      const c = coupons[Math.floor(Math.random() * coupons.length)];
+      couponBox.textContent = c.icon;
+      couponText.textContent = "Spinning...";
+      count++;
+      if (count > 14) {
+        clearInterval(timer);
+        const win = coupons[Math.floor(Math.random() * coupons.length)];
+        localStorage.setItem("couponWon", JSON.stringify(win));
+        showWin(win);
+        confetti();
+      }
+    }, 100);
   });
+
+  function showWin(win) {
+    couponBox.textContent = win.icon;
+    couponText.textContent = "You won: " + win.text + "! 🎉";
+    spinBtn.textContent = "Already claimed ✅";
+    spinBtn.disabled = true;
+    spinBtn.style.background = "#b9a5b0";
+  }
+
+  // If he already spun before, show his result when the page loads
+  const saved = localStorage.getItem("couponWon");
+  if (saved) showWin(JSON.parse(saved));
 
   /* ---------- RSVP ---------- */
   const noBtn = document.getElementById("noBtn");
